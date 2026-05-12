@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance App — Design System</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="light"]{
+  --color-bg:#f7f6f2;--color-surface:#f9f8f5;--color-surface-2:#fbfbf9;
+  --color-surface-offset:#f3f0ec;--color-divider:#dcd9d5;--color-border:#d4d1ca;
+  --color-text:#28251d;--color-text-muted:#7a7974;--color-text-faint:#bab9b4;
+  --color-primary:#5B6EF5;--color-primary-hover:#4558E0;--color-primary-active:#3244C9;
+  --color-primary-highlight:#dde1fd;
+  --color-accent:#8B5CF6;--color-accent-hover:#7C3AED;
+  --color-success:#437a22;--color-success-highlight:#d4dfcc;
+  --color-warning:#d19900;--color-warning-highlight:#e9e0c6;
+  --color-error:#a12c7b;--color-error-highlight:#e0ced7;
+  --color-income:#437a22;--color-expense:#a13544;--color-investment:#5B6EF5;
+  --shadow-sm:0 1px 2px oklch(0.2 0.01 80/0.06);
+  --shadow-md:0 4px 12px oklch(0.2 0.01 80/0.08);
+  --shadow-lg:0 12px 32px oklch(0.2 0.01 80/0.12);
+  --radius-sm:0.375rem;--radius-md:0.5rem;--radius-lg:0.75rem;--radius-xl:1rem;--radius-full:9999px;
+  --font-display:'Cabinet Grotesk','Helvetica Neue',sans-serif;
+  --font-body:'Satoshi','Inter',sans-serif;
+  --text-xs:clamp(0.75rem,0.7rem + 0.25vw,0.875rem);
+  --text-sm:clamp(0.875rem,0.8rem + 0.35vw,1rem);
+  --text-base:clamp(1rem,0.95rem + 0.25vw,1.125rem);
+  --text-lg:clamp(1.125rem,1rem + 0.75vw,1.5rem);
+  --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;
+  --space-6:1.5rem;--space-8:2rem;--space-12:3rem;--space-16:4rem;
+  --transition:180ms cubic-bezier(0.16,1,0.3,1);
+}
+[data-theme="dark"]{
+  --color-bg:#0E0F14;--color-surface:#13141A;--color-surface-2:#191A22;
+  --color-surface-offset:#1D1E27;--color-divider:#242530;--color-border:#2E3040;
+  --color-text:#E2E4F0;--color-text-muted:#7A7D94;--color-text-faint:#3D3F52;
+  --color-primary:#6B7FF7;--color-primary-hover:#8491F9;--color-primary-active:#A0AAFB;
+  --color-primary-highlight:#1E2245;
+  --color-accent:#9D6EF8;--color-accent-hover:#B48DFA;
+  --color-success:#6daa45;--color-success-highlight:#2a3a22;
+  --color-warning:#e8af34;--color-warning-highlight:#3a3020;
+  --color-error:#d163a7;--color-error-highlight:#3a1e32;
+  --color-income:#6daa45;--color-expense:#dd6974;--color-investment:#6B7FF7;
+  --shadow-sm:0 1px 2px oklch(0 0 0/0.3);
+  --shadow-md:0 4px 12px oklch(0 0 0/0.4);
+  --shadow-lg:0 12px 32px oklch(0 0 0/0.6);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg);min-height:100dvh;padding:var(--space-8) var(--space-4);transition:background var(--transition),color var(--transition)}
+h1,h2,h3,h4{font-family:var(--font-display);text-wrap:balance;line-height:1.15}
+p{text-wrap:pretty;line-height:1.6}
+.container{max-width:900px;margin-inline:auto}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-12);padding-bottom:var(--space-6);border-bottom:1px solid var(--color-divider)}
+.logo{display:flex;align-items:center;gap:var(--space-3)}
+.logo-icon{width:36px;height:36px}
+.logo-text{font-family:var(--font-display);font-size:var(--text-lg);font-weight:800;letter-spacing:-0.02em}
+.logo-sub{font-size:var(--text-xs);color:var(--color-text-muted);font-weight:500;letter-spacing:0.08em;text-transform:uppercase}
+.theme-toggle{background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-full);padding:var(--space-2) var(--space-3);font-size:var(--text-sm);color:var(--color-text-muted);cursor:pointer;transition:all var(--transition)}
+.theme-toggle:hover{color:var(--color-text);background:var(--color-surface)}
+.section{margin-bottom:var(--space-12)}
+.section-label{font-size:var(--text-xs);font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-text-faint);margin-bottom:var(--space-6)}
+.section-title{font-size:var(--text-xl);font-weight:800;margin-bottom:var(--space-2)}
+.section-desc{color:var(--color-text-muted);font-size:var(--text-sm);margin-bottom:var(--space-8);max-width:60ch}
+
+/* Colors */
+.color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--space-3)}
+.color-swatch{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.swatch-block{height:60px}
+.swatch-info{background:var(--color-surface);padding:var(--space-2) var(--space-3);border-top:1px solid var(--color-border)}
+.swatch-name{font-size:var(--text-xs);font-weight:600;color:var(--color-text)}
+.swatch-var{font-size:10px;color:var(--color-text-faint);font-family:monospace;margin-top:2px}
+
+/* Typography */
+.type-row{padding:var(--space-4) 0;border-bottom:1px solid var(--color-divider);display:flex;align-items:baseline;gap:var(--space-4)}
+.type-meta{min-width:140px;font-size:var(--text-xs);color:var(--color-text-faint);font-family:monospace;flex-shrink:0}
+.type-label{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-1)}
+.display-font{font-family:var(--font-display)}
+.body-font{font-family:var(--font-body)}
+
+/* Spacing */
+.space-row{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-2) 0;border-bottom:1px solid var(--color-divider)}
+.space-bar{height:12px;background:var(--color-primary);border-radius:var(--radius-sm);opacity:0.7;min-width:4px}
+.space-meta{font-size:var(--text-xs);color:var(--color-text-muted);font-family:monospace}
+
+/* Components */
+.components-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)}
+.component-group{display:flex;flex-direction:column;gap:var(--space-3)}
+.component-label{font-size:var(--text-xs);color:var(--color-text-faint);font-family:monospace;margin-bottom:var(--space-2);font-weight:600;letter-spacing:0.06em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;cursor:pointer;border:none;transition:all var(--transition);text-decoration:none;line-height:1}
+.btn-primary{background:var(--color-primary);color:#fff}
+.btn-primary:hover{background:var(--color-primary-hover)}
+.btn-secondary{background:var(--color-surface-offset);color:var(--color-text);border:1px solid var(--color-border)}
+.btn-secondary:hover{background:var(--color-surface)}
+.btn-ghost{background:transparent;color:var(--color-primary);border:1px solid var(--color-primary)}
+.btn-ghost:hover{background:var(--color-primary-highlight)}
+.btn-destructive{background:var(--color-error);color:#fff}
+.btn-sm{padding:var(--space-1) var(--space-3);font-size:var(--text-xs);border-radius:var(--radius-sm)}
+.btn-row{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+
+/* Card */
+.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-6);box-shadow:var(--shadow-sm)}
+.card-title{font-family:var(--font-display);font-weight:700;font-size:var(--text-lg);margin-bottom:var(--space-2)}
+.card-body{color:var(--color-text-muted);font-size:var(--text-sm);line-height:1.6}
+.card-value{font-family:var(--font-display);font-weight:800;font-size:var(--text-xl);letter-spacing:-0.02em;margin-top:var(--space-3)}
+.card-badge{display:inline-flex;align-items:center;gap:4px;font-size:var(--text-xs);font-weight:600;padding:3px 8px;border-radius:var(--radius-full);margin-top:var(--space-2)}
+.badge-income{background:var(--color-success-highlight);color:var(--color-income)}
+.badge-expense{background:var(--color-error-highlight);color:var(--color-expense)}
+.badge-investment{background:var(--color-primary-highlight);color:var(--color-investment)}
+
+/* KPI Cards */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);margin-bottom:var(--space-6)}
+.kpi-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);box-shadow:var(--shadow-sm)}
+.kpi-label{font-size:var(--text-xs);color:var(--color-text-muted);font-weight:500;text-transform:uppercase;letter-spacing:0.08em}
+.kpi-value{font-family:var(--font-display);font-weight:800;font-size:var(--text-lg);letter-spacing:-0.02em;margin-top:var(--space-1)}
+.kpi-income{color:var(--color-income)}
+.kpi-expense{color:var(--color-expense)}
+.kpi-investment{color:var(--color-investment)}
+
+/* Input */
+.input-group{display:flex;flex-direction:column;gap:var(--space-2)}
+.input-label{font-size:var(--text-sm);font-weight:500;color:var(--color-text)}
+.input{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);font-family:var(--font-body);font-size:var(--text-sm);color:var(--color-text);width:100%;transition:border-color var(--transition),box-shadow var(--transition)}
+.input:focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-highlight)}
+.input::placeholder{color:var(--color-text-faint)}
+
+/* Tag/Badge */
+.tag-row{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.tag{font-size:var(--text-xs);font-weight:600;padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);border:1px solid transparent}
+.tag-default{background:var(--color-surface-offset);color:var(--color-text-muted);border-color:var(--color-border)}
+.tag-primary{background:var(--color-primary-highlight);color:var(--color-primary)}
+.tag-success{background:var(--color-success-highlight);color:var(--color-income)}
+.tag-warning{background:var(--color-warning-highlight);color:var(--color-warning)}
+.tag-error{background:var(--color-error-highlight);color:var(--color-error)}
+
+/* Radius showcase */
+.radius-grid{display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:center}
+.radius-box{width:60px;height:60px;background:var(--color-primary);opacity:0.8;display:flex;align-items:center;justify-content:center}
+.radius-meta{font-size:9px;color:#fff;font-family:monospace;text-align:center;padding:2px}
+
+/* Dark bar demo */
+.surface-stack{display:flex;flex-direction:column;gap:var(--space-3)}
+.surface-row{padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);display:flex;justify-content:space-between;align-items:center;border:1px solid var(--color-border)}
+.surface-row-label{font-size:var(--text-sm);font-weight:500}
+.surface-row-var{font-size:var(--text-xs);font-family:monospace;color:var(--color-text-faint)}
+
+/* Prompt box */
+.prompt-box{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-6);margin-top:var(--space-6)}
+.prompt-header{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4)}
+.prompt-icon{width:32px;height:32px;background:var(--color-primary-highlight);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:var(--color-primary);font-size:16px}
+.prompt-title{font-family:var(--font-display);font-weight:700;font-size:var(--text-base)}
+.prompt-code{background:var(--color-surface-offset);border-radius:var(--radius-md);padding:var(--space-4);font-size:var(--text-xs);font-family:monospace;line-height:1.8;color:var(--color-text);white-space:pre-wrap;word-break:break-word;border:1px solid var(--color-divider)}
+.copy-btn{background:var(--color-primary);color:#fff;border:none;border-radius:var(--radius-md);padding:var(--space-2) var(--space-4);font-size:var(--text-xs);font-weight:600;cursor:pointer;transition:background var(--transition);font-family:var(--font-body);margin-top:var(--space-3)}
+.copy-btn:hover{background:var(--color-primary-hover)}
+.copy-btn:active{transform:scale(0.97)}
+
+/* Nav demo */
+.nav-demo{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);overflow:hidden}
+.nav-bar{display:flex;padding:var(--space-2) var(--space-4);gap:var(--space-1);border-bottom:1px solid var(--color-divider)}
+.nav-item{padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:500;cursor:pointer;transition:all var(--transition);color:var(--color-text-muted)}
+.nav-item.active{background:var(--color-primary-highlight);color:var(--color-primary);font-weight:600}
+.nav-item:hover:not(.active){background:var(--color-surface-offset);color:var(--color-text)}
+.nav-content{padding:var(--space-6)}
+
+@media(max-width:640px){
+  .components-grid{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr}
+  .radius-grid{gap:var(--space-2)}
+  .radius-box{width:48px;height:48px}
+}
+
+/* Tooltip */
+.tooltip-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start}
+.tt-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.2);font-size:10px;font-weight:700;cursor:help;margin-left:4px;line-height:1}
+.tooltip-box{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);font-size:var(--text-xs);color:var(--color-text);white-space:nowrap;max-width:240px;white-space:normal;opacity:0;pointer-events:none;transition:opacity 180ms ease,transform 180ms ease;box-shadow:var(--shadow-md);z-index:100;font-family:var(--font-body)}
+.tooltip-wrap:hover .tooltip-box{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Calendar */
+.cal-header{font-size:var(--text-xs);font-weight:700;color:var(--color-text-faint);letter-spacing:0.08em;text-transform:uppercase;padding:var(--space-1) 0}
+.cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:var(--radius-md);font-size:var(--text-xs);font-weight:500;cursor:pointer;transition:all var(--transition);position:relative;color:var(--color-text-muted)}
+.cal-day:hover{background:var(--color-surface-offset);color:var(--color-text)}
+.cal-day.has-entry::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--color-primary)}
+.cal-day.today{background:var(--color-primary-highlight);color:var(--color-primary);font-weight:700}
+.cal-day.selected{background:var(--color-primary);color:#fff;font-weight:700}
+.cal-day.selected::after{background:#fff}
+.cal-day.other-month{opacity:0.3}
+.cal-detail-item{display:flex;justify-content:space-between;align-items:center;padding:var(--space-2) var(--space-3);background:var(--color-surface-offset);border-radius:var(--radius-md);margin-bottom:var(--space-2);font-size:var(--text-xs)}
+.cal-detail-amount{font-weight:700;font-family:var(--font-display)}
+
+/* Bottom menu */
+.tab-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:var(--space-2) var(--space-1);border-radius:var(--radius-lg);cursor:pointer;transition:all var(--transition);color:var(--color-text-faint);font-size:9px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;font-family:var(--font-body)}
+.tab-item:hover{color:var(--color-text-muted);background:var(--color-surface-offset)}
+.tab-item.active{color:var(--color-primary);background:var(--color-primary-highlight)}
+.tab-icon{line-height:1;display:flex;align-items:center;justify-content:center}
+
+/* FAQ */
+.faq-item{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden}
+.faq-trigger{width:100%;display:flex;justify-content:space-between;align-items:center;padding:var(--space-4) var(--space-6);cursor:pointer;background:none;border:none;color:var(--color-text);font-family:var(--font-display);font-size:var(--text-base);font-weight:600;text-align:left;transition:background var(--transition)}
+.faq-trigger:hover{background:var(--color-surface-offset)}
+.faq-arrow{font-size:18px;transition:transform 300ms cubic-bezier(0.16,1,0.3,1);color:var(--color-text-faint);flex-shrink:0}
+.faq-item.open .faq-arrow{transform:rotate(180deg);color:var(--color-primary)}
+.faq-body{max-height:0;overflow:hidden;transition:max-height 350ms cubic-bezier(0.16,1,0.3,1)}
+.faq-item.open .faq-body{max-height:400px}
+.faq-content{padding:0 var(--space-6) var(--space-4);color:var(--color-text-muted);font-size:var(--text-sm);line-height:1.7}
+
+/* Lib Cards */
+.lib-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4)}
+.lib-header{display:flex;align-items:center;gap:var(--space-4)}
+.lib-icon{width:40px;height:40px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lib-name{font-family:var(--font-display);font-weight:700;font-size:var(--text-base)}
+.lib-sub{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:2px}
+.lib-body{font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.7;border-left:2px solid var(--color-border);padding-left:var(--space-4)}
+.lib-meta{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.lib-tag{background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:3px 8px;font-size:10px;font-family:monospace;color:var(--color-text-muted)}
+.lib-example{background:var(--color-surface-offset);border-radius:var(--radius-lg);padding:var(--space-4);border:1px solid var(--color-divider)}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <svg class="logo-icon" viewBox="0 0 36 36" fill="none" aria-label="Finance App">
+        <rect width="36" height="36" rx="10" fill="var(--color-primary)" opacity="0.15"/>
+        <path d="M10 22 L14 16 L18 19 L23 12 L26 15" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="26" cy="15" r="2" fill="var(--color-accent)"/>
+        <path d="M10 26 L26 26" stroke="var(--color-divider)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="logo-text">Finance App</div>
+        <div class="logo-sub">Design System v1.0</div>
+      </div>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
+  </header>
+
+  <!-- Colors -->
+  <section class="section">
+    <div class="section-label">01 — Cores</div>
+    <h2 class="section-title">Paleta de cores</h2>
+    <p class="section-desc">Dark-first. Azul/roxo como primário — financeiro sem ser bancário. Cores semânticas para dados financeiros.</p>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:var(--color-primary)"></div>
+        <div class="swatch-info"><div class="swatch-name">Primary</div><div class="swatch-var">--color-primary</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:var(--color-accent)"></div>
+        <div class="swatch-info"><div class="swatch-name">Accent</div><div class="swatch-var">--color-accent</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:var(--color-income)"></div>
+        <div class="swatch-info"><div class="swatch-name">Income ↑</div><div class="swatch-var">--color-income</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:var(--color-expense)"></div>
+        <div class="swatch-info"><div class="swatch-name">Expense ↓</div><div class="swatch-var">--color-expense</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:var(--color-investment)"></div>
+        <div class="swatch-info"><div class="swatch-name">Investment</div><div class="swatch-var">--color-investment</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:var(--color-warning)"></div>
+        <div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-var">--color-warning</div></div>
+      </div>
+    </div>
+
+    <!-- Surface Stack -->
+    <div style="margin-top:var(--space-6)">
+      <div class="component-label">Superfícies (escuro → claro)</div>
+      <div class="surface-stack">
+        <div class="surface-row" style="background:var(--color-bg)"><span class="surface-row-label">Background</span><span class="surface-row-var">--color-bg</span></div>
+        <div class="surface-row" style="background:var(--color-surface)"><span class="surface-row-label">Surface</span><span class="surface-row-var">--color-surface</span></div>
+        <div class="surface-row" style="background:var(--color-surface-2)"><span class="surface-row-label">Surface 2</span><span class="surface-row-var">--color-surface-2</span></div>
+        <div class="surface-row" style="background:var(--color-surface-offset)"><span class="surface-row-label">Surface Offset</span><span class="surface-row-var">--color-surface-offset</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Typography -->
+  <section class="section">
+    <div class="section-label">02 — Tipografia</div>
+    <h2 class="section-title">Tipo & escala</h2>
+    <p class="section-desc">Cabinet Grotesk (display) + Satoshi (body). Peso 800 para valores monetários — legibilidade em dark mode.</p>
+    <div>
+      <div class="type-row">
+        <div class="type-meta">--text-xl · display · 800</div>
+        <div>
+          <div class="display-font" style="font-size:var(--text-xl);font-weight:800;letter-spacing:-0.02em">R$ 12.450,00</div>
+          <div class="type-label">Valores principais / Page title</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">--text-lg · display · 700</div>
+        <div>
+          <div class="display-font" style="font-size:var(--text-lg);font-weight:700">Visão Geral do Mês</div>
+          <div class="type-label">Section headings / Card titles</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">--text-base · body · 400</div>
+        <div>
+          <div class="body-font" style="font-size:var(--text-base)">Mercado Livre · Alimentação · 14 Jan</div>
+          <div class="type-label">Body text / Transaction names</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">--text-sm · body · 500</div>
+        <div>
+          <div class="body-font" style="font-size:var(--text-sm);font-weight:500;color:var(--color-text-muted)">Adicionar lançamento · Ver tudo</div>
+          <div class="type-label">Buttons / Nav items</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">--text-xs · body · 600</div>
+        <div>
+          <div class="body-font" style="font-size:var(--text-xs);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-faint)">RECEITAS · ESTE MÊS</div>
+          <div class="type-label">Labels / Badges / Metadata</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPIs Demo -->
+  <section class="section">
+    <div class="section-label">03 — Componentes</div>
+    <h2 class="section-title">UI Components</h2>
+    <p class="section-desc">Exemplos reais do app. Use esses prints como referência para os prompts de geração de tela.</p>
+
+    <!-- KPI Cards -->
+    <div class="component-label">KPI Cards</div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Receitas</div>
+        <div class="kpi-value kpi-income">R$ 8.200</div>
+        <div class="card-badge badge-income">↑ +12% vs mês anterior</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Despesas</div>
+        <div class="kpi-value kpi-expense">R$ 5.340</div>
+        <div class="card-badge badge-expense">↓ +8% vs mês anterior</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Investimentos</div>
+        <div class="kpi-value kpi-investment">R$ 1.200</div>
+        <div class="card-badge badge-investment">→ Meta: R$ 1.500</div>
+      </div>
+    </div>
+
+    <!-- Nav Demo -->
+    <div class="component-label" style="margin-top:var(--space-6)">Navigation</div>
+    <div class="nav-demo">
+      <div class="nav-bar">
+        <div class="nav-item active">Dashboard</div>
+        <div class="nav-item">Lançamentos</div>
+        <div class="nav-item">Metas</div>
+        <div class="nav-item">Relatórios</div>
+      </div>
+      <div class="nav-content">
+        <div style="color:var(--color-text-muted);font-size:var(--text-sm)">Conteúdo da aba selecionada aparece aqui</div>
+      </div>
+    </div>
+
+    <!-- Buttons + Inputs -->
+    <div class="components-grid" style="margin-top:var(--space-6)">
+      <div class="component-group">
+        <div class="component-label">Buttons</div>
+        <div class="btn-row">
+          <button class="btn btn-primary">+ Novo lançamento</button>
+          <button class="btn btn-secondary">Filtrar</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost">Ver relatório</button>
+          <button class="btn btn-destructive btn-sm">Excluir</button>
+        </div>
+      </div>
+      <div class="component-group">
+        <div class="component-label">Input</div>
+        <div class="input-group">
+          <label class="input-label">Valor</label>
+          <input class="input" type="text" placeholder="R$ 0,00">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Categoria</label>
+          <input class="input" type="text" placeholder="Alimentação">
+        </div>
+      </div>
+    </div>
+
+    <!-- Tags -->
+    <div class="component-label" style="margin-top:var(--space-6)">Tags / Badges</div>
+    <div class="tag-row">
+      <span class="tag tag-success">Receita</span>
+      <span class="tag tag-error">Despesa</span>
+      <span class="tag tag-primary">Investimento</span>
+      <span class="tag tag-warning">Pendente</span>
+      <span class="tag tag-default">Alimentação</span>
+      <span class="tag tag-default">Transporte</span>
+      <span class="tag tag-default">Moradia</span>
+    </div>
+
+    <!-- Radius -->
+    <div class="component-label" style="margin-top:var(--space-6)">Border Radius</div>
+    <div class="radius-grid">
+      <div>
+        <div class="radius-box" style="border-radius:var(--radius-sm)"><div class="radius-meta">sm 6px</div></div>
+      </div>
+      <div>
+        <div class="radius-box" style="border-radius:var(--radius-md)"><div class="radius-meta">md 8px</div></div>
+      </div>
+      <div>
+        <div class="radius-box" style="border-radius:var(--radius-lg)"><div class="radius-meta">lg 12px</div></div>
+      </div>
+      <div>
+        <div class="radius-box" style="border-radius:var(--radius-xl)"><div class="radius-meta">xl 16px</div></div>
+      </div>
+      <div>
+        <div class="radius-box" style="border-radius:var(--radius-full);width:60px;height:60px"><div class="radius-meta">full pill</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Prompt Template -->
+  <section class="section">
+    <div class="section-label">04 — Prompt Template</div>
+    <h2 class="section-title">Template para IA</h2>
+    <p class="section-desc">Cole esse bloco no início de cada prompt ao gerar telas. Garante consistência visual entre todas as telas geradas.</p>
+    <div class="prompt-box">
+      <div class="prompt-header">
+        <div class="prompt-icon">✦</div>
+        <div class="prompt-title">Design System Context — cole no prompt</div>
+      </div>
+      <pre class="prompt-code" id="promptCode">## Design System — Finance App
+
+### Tema
+Dark-first. Fundo escuro (#0E0F14), superfícies em tons de cinza-azulado escuro.
+
+### Fontes
+- Display (títulos, valores): Cabinet Grotesk, peso 700-800
+- Body (textos, labels): Satoshi, peso 400-500
+
+### Cores principais
+- Primary (ações, foco): #6B7FF7 (azul-roxo)
+- Accent (destaques): #9D6EF8 (roxo)
+- Income (receitas): #6daa45 (verde)
+- Expense (despesas): #dd6974 (vermelho-rosa)
+- Investment: #6B7FF7 (azul)
+- Background: #0E0F14
+- Surface (cards): #13141A
+- Surface 2: #191A22
+- Border: #2E3040
+- Text: #E2E4F0
+- Text muted: #7A7D94
+
+### Valores monetários
+- Fonte: Cabinet Grotesk, peso 800
+- Letter-spacing: -0.02em (condensado)
+- Verde para positivo, vermelho para negativo
+
+### Border radius
+- Botões: 8px (md) / 6px (sm)
+- Cards: 16px (xl)
+- Tags/badges: 9999px (pill)
+- Inputs: 8px (md)
+
+### Sombras
+- Cards: 0 4px 12px oklch(0 0 0/0.4)
+
+### Regras visuais
+- Nunca borda colorida lateral em cards
+- Espaçamento base: múltiplos de 4px (4, 8, 12, 16, 24, 32, 48)
+- Ícones: Lucide Icons
+- Sem gradiente em botões primários — cor sólida
+- Tags/badges sempre pill (border-radius: 9999px)
+- Receita: sempre verde (#6daa45)
+- Despesa: sempre vermelho (#dd6974)
+- Layout mobile-first, uma coluna em 375px</pre>
+      <button class="copy-btn" onclick="copyPrompt()">📋 Copiar prompt</button>
+    </div>
+  </section>
+
+
+  <!-- SECTION 05: Line Chart -->
+  <section class="section">
+    <div class="section-label">05 — Gráficos</div>
+    <h2 class="section-title">Line Chart — Evolução mensal</h2>
+    <p class="section-desc">Receitas, despesas e investimentos com dados mockados de 12 meses. Canvas via Chart.js com paleta do design system.</p>
+    <div class="card" style="padding:var(--space-6)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4)">
+        <div>
+          <div class="kpi-label">Últimos 6 meses</div>
+          <div class="card-title" style="margin-bottom:0">Receitas vs Despesas</div>
+        </div>
+        <div class="tag-row">
+          <span class="tag" style="background:oklch(from #6daa45 l c h/0.15);color:#6daa45;border-color:transparent">● Receitas</span>
+          <span class="tag" style="background:oklch(from #dd6974 l c h/0.15);color:#dd6974;border-color:transparent">● Despesas</span>
+          <span class="tag" style="background:rgba(107,127,247,0.12);color:#6B7FF7;border-color:transparent">-- Investimentos</span>
+        </div>
+      </div>
+      </div><div style="position:relative;height:280px;margin-top:var(--space-2)"><canvas id="lineChart"></canvas></div>
+    <div style="display:none">
+  </section>
+
+  <!-- SECTION 06: Pie Chart -->
+  <section class="section">
+    <div class="section-label">06 — Gráficos</div>
+    <h2 class="section-title">Donut Chart — Despesas por categoria</h2>
+    <p class="section-desc">Distribuição percentual das despesas por categoria com dados mockados. Legenda interativa com hover highlight e total no centro.</p>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:var(--space-6);align-items:center">
+        <div style="position:relative;width:240px;height:240px"><canvas id="pieChart"></canvas></div>
+        <div id="pieLegend" style="display:flex;flex-direction:column;gap:var(--space-3)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 07: Calendar -->
+  <section class="section">
+    <div class="section-label">07 — Calendário</div>
+    <h2 class="section-title">Visão mês</h2>
+    <p class="section-desc">Dias com lançamentos marcados. Clique em um dia para ver os lançamentos.</p>
+    <div class="card" style="padding:var(--space-6)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-6)">
+        <button class="btn btn-secondary btn-sm" id="calPrev">‹</button>
+        <span class="display-font" style="font-weight:700;font-size:var(--text-lg)" id="calTitle"></span>
+        <button class="btn btn-secondary btn-sm" id="calNext">›</button>
+      </div>
+      <div id="calGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:var(--space-2);text-align:center"></div>
+      <div id="calDetail" style="margin-top:var(--space-4);min-height:48px"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 08: Bottom Menu -->
+  <section class="section">
+    <div class="section-label">08 — Navegação</div>
+    <h2 class="section-title">Bottom Tab Bar</h2>
+    <p class="section-desc">Menu inferior fixo para mobile. Aba ativa com indicador + label colorido.</p>
+    <div style="background:var(--color-surface-offset);border-radius:var(--radius-xl);padding:var(--space-8);display:flex;justify-content:center">
+      <div id="bottomMenu" style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);display:flex;width:100%;max-width:380px;padding:var(--space-2);gap:var(--space-1);box-shadow:var(--shadow-lg)"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 09: Tooltips -->
+  <section class="section">
+    <div class="section-label">09 — Tooltips</div>
+    <h2 class="section-title">Tooltips</h2>
+    <p class="section-desc">Informações contextuais ao hover. Delay de 200ms, animação suave de entrada.</p>
+    <div class="card" style="display:flex;flex-wrap:wrap;gap:var(--space-6);align-items:flex-start;padding:var(--space-8)">
+      <div class="tooltip-wrap">
+        <button class="btn btn-primary">Saldo atual <span class="tt-icon">?</span></button>
+        <div class="tooltip-box">Saldo = Receitas − Despesas no período selecionado</div>
+      </div>
+      <div class="tooltip-wrap">
+        <button class="btn btn-secondary">Meta de economia <span class="tt-icon">?</span></button>
+        <div class="tooltip-box">Percentual da renda mensal reservado para poupança ou investimento</div>
+      </div>
+      <div class="tooltip-wrap">
+        <div class="kpi-card" style="cursor:help;position:relative">
+          <div class="kpi-label">ROI do mês</div>
+          <div class="kpi-value kpi-investment">+4,2%</div>
+        </div>
+        <div class="tooltip-box">Retorno sobre investimentos em relação ao mês anterior</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: Dropdown FAQ -->
+  <section class="section">
+    <div class="section-label">10 — FAQ</div>
+    <h2 class="section-title">Perguntas frequentes</h2>
+    <p class="section-desc">Accordion com animação de abertura. Múltiplos itens podem estar abertos.</p>
+    <div id="faqList" style="display:flex;flex-direction:column;gap:var(--space-3)"></div>
+  </section>
+
+
+  <!-- SECTION 11: Libs -->
+  <section class="section">
+    <div class="section-label">11 — Bibliotecas</div>
+    <h2 class="section-title">Libs React Native</h2>
+    <p class="section-desc">Cada componente do design system mapeado para a lib recomendada no projeto. Critérios: manutenção ativa, suporte à New Architecture e NativeWind.</p>
+
+    <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+
+      <!-- Charts -->
+      <div class="lib-card">
+        <div class="lib-header">
+          <div class="lib-icon" style="background:rgba(107,127,247,0.12);color:var(--color-primary)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div>
+            <div class="lib-name">react-native-gifted-charts</div>
+            <div class="lib-sub">Line Chart · Donut Chart · Bar Chart</div>
+          </div>
+          <span class="tag tag-success" style="margin-left:auto">✓ Escolhida</span>
+        </div>
+        <div class="lib-body">
+          Melhor custo-benefício para o app financeiro. Suporta line, area, bar, pie e donut charts out-of-the-box com label central no donut, animações via <code>LayoutAnimation</code> e scrollable charts. Mais simples de configurar do que Victory Native XL, sem necessidade de setup manual de Skia/Reanimated.
+        </div>
+        <div class="lib-meta">
+          <span class="lib-tag"><code>npm i react-native-gifted-charts</code></span>
+          <span class="lib-tag">+ react-native-svg</span>
+          <span class="lib-tag">New Arch ✓</span>
+          <span class="lib-tag">Expo ✓</span>
+        </div>
+        <div class="lib-example">
+          <div class="component-label">Exemplo de uso — Line Chart</div>
+          <pre class="prompt-code" style="font-size:11px">import { LineChart } from 'react-native-gifted-charts';
+
+const data = [
+  { value: 6800, label: 'Ago', dataPointColor: '#6daa45' },
+  { value: 7200, label: 'Set' },
+  { value: 8200, label: 'Jan', dataPointColor: '#6daa45' },
+];
+
+&lt;LineChart
+  data={data}
+  color="#6daa45"
+  thickness={2}
+  curved
+  areaChart
+  startFillColor="rgba(109,170,69,0.15)"
+  endFillColor="rgba(109,170,69,0)"
+  xAxisColor="#2E3040"
+  yAxisColor="#2E3040"
+  yAxisTextStyle={{ color: '#7A7D94', fontFamily: 'Satoshi' }}
+  xAxisLabelTextStyle={{ color: '#7A7D94', fontFamily: 'Satoshi' }}
+  backgroundColor="#13141A"
+  hideDataPoints={false}
+/&gt;</pre>
+        </div>
+        <div class="lib-example" style="margin-top:var(--space-3)">
+          <div class="component-label">Exemplo de uso — Donut Chart</div>
+          <pre class="prompt-code" style="font-size:11px">import { PieChart } from 'react-native-gifted-charts';
+
+const data = [
+  { value: 1800, color: '#6B7FF7', text: 'Moradia' },
+  { value: 1200, color: '#9D6EF8', text: 'Alimentação' },
+  { value: 650,  color: '#dd6974', text: 'Transporte' },
+  { value: 480,  color: '#e8af34', text: 'Lazer' },
+];
+
+&lt;PieChart
+  data={data}
+  donut
+  radius={90}
+  innerRadius={58}
+  centerLabelComponent={() => (
+    &lt;View&gt;
+      &lt;Text style={{ fontFamily: 'CabinetGrotesk-Bold', fontSize: 18, color: '#E2E4F0' }}&gt;
+        R$ 4.740
+      &lt;/Text&gt;
+      &lt;Text style={{ fontFamily: 'Satoshi', fontSize: 11, color: '#7A7D94' }}&gt;
+        Total
+      &lt;/Text&gt;
+    &lt;/View&gt;
+  )}
+/&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Calendar -->
+      <div class="lib-card">
+        <div class="lib-header">
+          <div class="lib-icon" style="background:rgba(157,110,248,0.12);color:var(--color-accent)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="lib-name">react-native-calendars</div>
+            <div class="lib-sub">Calendário mensal · Marcadores por dia</div>
+          </div>
+          <span class="tag tag-success" style="margin-left:auto">✓ Escolhida</span>
+        </div>
+        <div class="lib-body">
+          Mantida pela Wix, é a lib de calendário mais sólida do ecossistema RN. Pure JS — sem native linking. Suporta marcadores de ponto por dia (dot marks), tema 100% customizável via objeto de tema, e múltiplos modos (single, multi, period). Perfeita para a visão mensal de lançamentos.
+        </div>
+        <div class="lib-meta">
+          <span class="lib-tag"><code>npm i react-native-calendars</code></span>
+          <span class="lib-tag">Pure JS ✓</span>
+          <span class="lib-tag">Expo ✓</span>
+          <span class="lib-tag">New Arch ✓</span>
+        </div>
+        <div class="lib-example">
+          <div class="component-label">Exemplo de uso</div>
+          <pre class="prompt-code" style="font-size:11px">import { Calendar } from 'react-native-calendars';
+
+&lt;Calendar
+  markedDates={{
+    '2026-05-05': { dots: [{ color: '#6daa45' }, { color: '#dd6974' }] },
+    '2026-05-12': { dots: [{ color: '#dd6974' }], selected: true },
+    '2026-05-18': { dots: [{ color: '#6B7FF7' }] },
+  }}
+  markingType="multi-dot"
+  theme={{
+    backgroundColor: '#13141A',
+    calendarBackground: '#13141A',
+    selectedDayBackgroundColor: '#6B7FF7',
+    selectedDayTextColor: '#fff',
+    todayTextColor: '#6B7FF7',
+    dayTextColor: '#E2E4F0',
+    textDisabledColor: '#3D3F52',
+    monthTextColor: '#E2E4F0',
+    arrowColor: '#6B7FF7',
+    textDayFontFamily: 'Satoshi',
+    textMonthFontFamily: 'CabinetGrotesk-Bold',
+  }}
+/&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Bottom Tabs -->
+      <div class="lib-card">
+        <div class="lib-header">
+          <div class="lib-icon" style="background:rgba(109,170,69,0.12);color:var(--color-income)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <div class="lib-name">@react-navigation/bottom-tabs</div>
+            <div class="lib-sub">Bottom Tab Bar · Stack Navigator</div>
+          </div>
+          <span class="tag tag-success" style="margin-left:auto">✓ Escolhida</span>
+        </div>
+        <div class="lib-body">
+          Padrão absoluto do ecossistema React Native. Totalmente customizável via <code>tabBarStyle</code> e <code>tabBarActiveTintColor</code>. Para ícones minimalistas, usar <code>lucide-react-native</code> — mesma lib do design system, mesma aparência.
+        </div>
+        <div class="lib-meta">
+          <span class="lib-tag"><code>npm i @react-navigation/bottom-tabs</code></span>
+          <span class="lib-tag">+ lucide-react-native</span>
+          <span class="lib-tag">Expo ✓</span>
+        </div>
+        <div class="lib-example">
+          <div class="component-label">Exemplo de uso</div>
+          <pre class="prompt-code" style="font-size:11px">import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Home, BarChart2, PlusCircle, Star, User } from 'lucide-react-native';
+
+const Tab = createBottomTabNavigator();
+
+&lt;Tab.Navigator
+  screenOptions={{
+    tabBarStyle: {
+      backgroundColor: '#13141A',
+      borderTopColor: '#2E3040',
+      borderRadius: 16,
+      height: 64,
+      paddingBottom: 8,
+    },
+    tabBarActiveTintColor: '#6B7FF7',
+    tabBarInactiveTintColor: '#3D3F52',
+    tabBarLabelStyle: { fontFamily: 'Satoshi', fontSize: 10 },
+  }}
+&gt;
+  &lt;Tab.Screen name="Home" component={HomeScreen}
+    options={{ tabBarIcon: ({ color }) => &lt;Home size={22} color={color} strokeWidth={1.8} /&gt; }}
+  /&gt;
+  &lt;Tab.Screen name="Relatórios" component={ReportScreen}
+    options={{ tabBarIcon: ({ color }) => &lt;BarChart2 size={22} color={color} strokeWidth={1.8} /&gt; }}
+  /&gt;
+&lt;/Tab.Navigator&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Accordion / Tooltip / Dropdown -->
+      <div class="lib-card">
+        <div class="lib-header">
+          <div class="lib-icon" style="background:rgba(232,175,52,0.12);color:var(--color-warning)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div>
+            <div class="lib-name">Utilitários de UI</div>
+            <div class="lib-sub">Accordion · Tooltip · Dropdown</div>
+          </div>
+        </div>
+        <div class="lib-body">
+          Componentes menores sem necessidade de lib pesada — solução leve por componente.
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-3);margin-top:var(--space-4)">
+          <div style="background:var(--color-surface-offset);border-radius:var(--radius-lg);padding:var(--space-4);border:1px solid var(--color-border)">
+            <div class="component-label" style="margin-bottom:var(--space-2)">Accordion FAQ</div>
+            <div style="font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.6">Custom com <code>Animated.timing</code> + <code>LayoutAnimation</code>. Sem lib externa — 30 linhas de código.</div>
+          </div>
+          <div style="background:var(--color-surface-offset);border-radius:var(--radius-lg);padding:var(--space-4);border:1px solid var(--color-border)">
+            <div class="component-label" style="margin-bottom:var(--space-2)">Tooltip</div>
+            <div style="font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.6"><code>react-native-tooltip-menu</code> ou custom com <code>Modal</code> + <code>Pressable</code> e <code>onLongPress</code>. Sem hover no mobile.</div>
+          </div>
+          <div style="background:var(--color-surface-offset);border-radius:var(--radius-lg);padding:var(--space-4);border:1px solid var(--color-border)">
+            <div class="component-label" style="margin-bottom:var(--space-2)">Dropdown</div>
+            <div style="font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.6"><code>react-native-dropdown-picker</code> — mais maduro e customizável. Suporte a busca e múltipla seleção.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Icons -->
+      <div class="lib-card">
+        <div class="lib-header">
+          <div class="lib-icon" style="background:rgba(221,105,116,0.12);color:var(--color-expense)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <div class="lib-name">lucide-react-native</div>
+            <div class="lib-sub">Ícones — toda a UI</div>
+          </div>
+          <span class="tag tag-success" style="margin-left:auto">✓ Escolhida</span>
+        </div>
+        <div class="lib-body">
+          Mesmos ícones outline/minimalistas do design system. SVG-based via <code>react-native-svg</code>, <strong>1000+ ícones</strong> com stroke customizável. Prop <code>strokeWidth={1.8}</code> para o estilo mais fino do app.
+        </div>
+        <div class="lib-meta">
+          <span class="lib-tag"><code>npm i lucide-react-native</code></span>
+          <span class="lib-tag">+ react-native-svg</span>
+          <span class="lib-tag">Tree-shakeable ✓</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<script>
+
+// Chart.js CDN loaded via script tag below
+function getCSS(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+
+function initCharts(){
+  // Line Chart
+  const lCtx=document.getElementById('lineChart').getContext('2d');
+  const months=['Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez','Jan'];
+  new Chart(lCtx,{
+    type:'line',
+    data:{
+      labels:months,
+      datasets:[
+        {label:'Receitas',data:[6800,7200,6500,8000,7600,8200,7900,8400,7100,8800,9200,8600],borderColor:'#6daa45',backgroundColor:'rgba(109,170,69,0.07)',fill:true,tension:0.42,pointBackgroundColor:'#6daa45',pointBorderColor:'#0E0F14',pointBorderWidth:2,pointRadius:5,pointHoverRadius:7},
+        {label:'Despesas',data:[5200,5600,4900,5800,5100,5340,5600,4800,5900,5200,5700,5100],borderColor:'#dd6974',backgroundColor:'rgba(221,105,116,0.07)',fill:true,tension:0.42,pointBackgroundColor:'#dd6974',pointBorderColor:'#0E0F14',pointBorderWidth:2,pointRadius:5,pointHoverRadius:7},
+        {label:'Investimentos',data:[800,800,1000,1000,1200,1200,1200,1500,1500,1500,1800,1800],borderColor:'#6B7FF7',backgroundColor:'rgba(107,127,247,0.05)',fill:true,tension:0.42,borderDash:[6,3],pointBackgroundColor:'#6B7FF7',pointBorderColor:'#0E0F14',pointBorderWidth:2,pointRadius:4,pointHoverRadius:6}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{
+          legend:{display:false},
+          tooltip:{
+            backgroundColor:'#1D1E27',
+            borderColor:'#2E3040',
+            borderWidth:1,
+            titleColor:'#E2E4F0',
+            bodyColor:'#7A7D94',
+            padding:12,
+            cornerRadius:10,
+            usePointStyle:true,
+            pointStyle:'circle',
+            callbacks:{
+              label:ctx=>' '+ctx.dataset.label+': R$ '+ctx.parsed.y.toLocaleString('pt-BR',{minimumFractionDigits:0})
+            }
+          }
+        },
+      scales:{
+        x:{
+          grid:{color:'rgba(46,48,64,0.8)',drawBorder:false},
+          border:{display:false},
+          ticks:{color:'#7A7D94',font:{family:'Satoshi',size:11},maxRotation:0}
+        },
+        y:{
+          grid:{color:'rgba(46,48,64,0.8)',drawBorder:false},
+          border:{display:false},
+          ticks:{color:'#7A7D94',font:{family:'Satoshi',size:11},callback:v=>'R$'+Math.round(v/1000)+'k'},
+          min:0,
+          suggestedMax:11000
+        }
+      }
+    }
+  });
+
+  // Pie/Donut Chart
+  const pCtx=document.getElementById('pieChart').getContext('2d');
+  const cats=['Alimentação','Moradia','Transporte','Lazer','Saúde','Outros'];
+  const vals=[1200,1800,650,480,320,290]; // total: R$ 4.740
+  const colors=['#6B7FF7','#9D6EF8','#dd6974','#e8af34','#6daa45','#7A7D94'];
+  new Chart(pCtx,{
+    type:'doughnut',
+    data:{labels:cats,datasets:[{data:vals,backgroundColor:colors,borderColor:'transparent',borderWidth:0,hoverBorderWidth:3,hoverBorderColor:'#fff'}]},
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      cutout:'68%',
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          backgroundColor:'#1D1E27',
+          borderColor:'#2E3040',
+          borderWidth:1,
+          titleColor:'#E2E4F0',
+          bodyColor:'#7A7D94',
+          padding:12,
+          cornerRadius:10,
+          callbacks:{
+            label:ctx=>' R$ '+ctx.parsed.toLocaleString('pt-BR',{minimumFractionDigits:0})+' ('+Math.round(ctx.parsed/vals.reduce((a,b)=>a+b,0)*100)+'%)'
+          }
+        }
+      }
+    }
+  });
+  // Legend
+  const leg=document.getElementById('pieLegend');
+  const total=vals.reduce((a,b)=>a+b,0);
+  // Total label in center via plugin
+const centerTextPlugin={id:'centerText',beforeDraw(chart){const{ctx,chartArea:{top,bottom,left,right}}=chart;const cx=(left+right)/2,cy=(top+bottom)/2;ctx.save();ctx.font='800 18px Cabinet Grotesk,sans-serif';ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--color-text').trim()||'#E2E4F0';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('R$ 4.740',cx,cy-8);ctx.font='500 11px Satoshi,sans-serif';ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--color-text-muted').trim()||'#7A7D94';ctx.fillText('Total despesas',cx,cy+12);ctx.restore()}};
+Chart.register(centerTextPlugin);
+cats.forEach((c,i)=>{
+    const pct=Math.round(vals[i]/total*100);
+    leg.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;font-size:var(--text-xs)">
+      <span style="width:10px;height:10px;border-radius:50%;background:${colors[i]};flex-shrink:0"></span>
+      <span style="flex:1;color:var(--color-text-muted)">${c}</span>
+      <span style="font-weight:700;color:var(--color-text);font-family:var(--font-display)">${pct}%</span>
+    </div>`;
+  });
+}
+
+// Calendar
+let calDate=new Date(2026,4,12);
+const calEntries={5:[{desc:'Salário',amt:'+R$ 8.200',type:'income'},{desc:'Conta de luz',amt:'-R$ 180',type:'expense'}],12:[{desc:'Supermercado',amt:'-R$ 320',type:'expense'}],18:[{desc:'Freela',amt:'+R$ 1.200',type:'income'}],25:[{desc:'Aluguel',amt:'-R$ 1.500',type:'expense'}],28:[{desc:'Academia',amt:'-R$ 80',type:'expense'}]};
+let calSelected=null;
+function renderCal(){
+  const grid=document.getElementById('calGrid');
+  const title=document.getElementById('calTitle');
+  const detail=document.getElementById('calDetail');
+  const yr=calDate.getFullYear(),mo=calDate.getMonth();
+  const days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const monthNames=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  title.textContent=monthNames[mo]+' '+yr;
+  grid.innerHTML='';
+  days.forEach(d=>{grid.innerHTML+=`<div class="cal-header">${d}</div>`});
+  const first=new Date(yr,mo,1).getDay();
+  const daysInMonth=new Date(yr,mo+1,0).getDate();
+  const today=new Date();
+  for(let i=0;i<first;i++){const prev=new Date(yr,mo,0-first+i+2).getDate();grid.innerHTML+=`<div class="cal-day other-month">${prev}</div>`}
+  for(let d=1;d<=daysInMonth;d++){
+    const isToday=today.getFullYear()===yr&&today.getMonth()===mo&&today.getDate()===d;
+    const hasMark=calEntries[d];
+    const isSel=calSelected===d;
+    grid.innerHTML+=`<div class="cal-day${isToday?' today':''}${hasMark?' has-entry':''}${isSel?' selected':''}" onclick="selectDay(${d})">${d}</div>`;
+  }
+  const after=42-first-daysInMonth;
+  for(let d=1;d<=after;d++){grid.innerHTML+=`<div class="cal-day other-month">${d}</div>`}
+  renderCalDetail();
+}
+function selectDay(d){calSelected=d;renderCal()}
+function renderCalDetail(){
+  const detail=document.getElementById('calDetail');
+  if(!calSelected||!calEntries[calSelected]){detail.innerHTML='<div style="font-size:var(--text-xs);color:var(--color-text-faint);text-align:center;padding:var(--space-4)">Selecione um dia com marcador para ver os lançamentos</div>';return}
+  detail.innerHTML=calEntries[calSelected].map(e=>`<div class="cal-detail-item"><span style="color:var(--color-text)">${e.desc}</span><span class="cal-detail-amount" style="color:${e.type==='income'?'var(--color-income)':'var(--color-expense)'}">${e.amt}</span></div>`).join('');
+}
+document.getElementById('calPrev').addEventListener('click',()=>{calDate.setMonth(calDate.getMonth()-1);calSelected=null;renderCal()});
+document.getElementById('calNext').addEventListener('click',()=>{calDate.setMonth(calDate.getMonth()+1);calSelected=null;renderCal()});
+renderCal();
+
+// Bottom Menu
+const tabs=[
+  {icon:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,label:'Home'},
+  {icon:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,label:'Relatórios'},
+  {icon:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`,label:'Novo',accent:true},
+  {icon:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,label:'Metas'},
+  {icon:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,label:'Perfil'}
+];
+const menu=document.getElementById('bottomMenu');
+tabs.forEach((t,i)=>{
+  const el=document.createElement('div');
+  el.className='tab-item'+(i===0?' active':'');
+  el.innerHTML=`<span class="tab-icon">${t.icon}</span><span>${t.label}</span>`;
+  if(t.accent){el.style.background='var(--color-primary)';el.style.color='#fff';el.style.borderRadius='var(--radius-lg)'}
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-item').forEach(x=>{x.classList.remove('active');if(!x.dataset.accent)x.style='';});
+    if(!t.accent){el.classList.add('active')}
+  });
+  if(t.accent)el.dataset.accent='1';
+  menu.appendChild(el);
+});
+
+// FAQ
+const faqs=[
+  {q:'Como categorizar uma despesa?',a:'Ao criar um lançamento, selecione a categoria no campo "Categoria". Você pode criar categorias personalizadas em Configurações → Categorias.'},
+  {q:'Como funciona a meta de economia?',a:'A meta é calculada como percentual da sua receita mensal. Acesse Metas, crie uma nova meta e defina o valor alvo e prazo desejado.'},
+  {q:'Posso importar extratos bancários?',a:'Sim. Acesse Configurações → Importar dados e faça upload do arquivo OFX ou CSV exportado pelo seu banco. O app categoriza automaticamente as transações.'},
+  {q:'Os dados ficam seguros?',a:'Todos os dados são criptografados em trânsito (TLS 1.3) e em repouso (AES-256). Nenhum dado financeiro é compartilhado com terceiros.'},
+  {q:'Como exportar o relatório mensal?',a:'Em Relatórios, selecione o período desejado e toque em "Exportar". O app gera um PDF ou planilha CSV com todos os lançamentos do período.'}
+];
+const faqList=document.getElementById('faqList');
+faqs.forEach((f,i)=>{
+  const item=document.createElement('div');
+  item.className='faq-item';
+  item.innerHTML=`<button class="faq-trigger" aria-expanded="false"><span>${f.q}</span><span class="faq-arrow">⌄</span></button><div class="faq-body"><div class="faq-content">${f.a}</div></div>`;
+  item.querySelector('.faq-trigger').addEventListener('click',()=>{
+    const open=item.classList.contains('open');
+    item.classList.toggle('open',!open);
+    item.querySelector('.faq-trigger').setAttribute('aria-expanded',String(!open));
+  });
+  faqList.appendChild(item);
+});
+
+// Init charts after DOM ready
+if(typeof Chart!=='undefined'){initCharts()}else{document.getElementById('chartScript').addEventListener('load',initCharts)}
+
+function toggleTheme(){
+  const html=document.documentElement;
+  const isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',isDark?'light':'dark');
+  document.getElementById('themeBtn').textContent=isDark?'🌙 Dark':'☀️ Light';
+}
+function copyPrompt(){
+  const text=document.getElementById('promptCode').textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.querySelector('.copy-btn');
+    btn.textContent='✅ Copiado!';
+    setTimeout(()=>{btn.textContent='📋 Copiar prompt'},2000);
+  });
+}
+// Nav tabs
+document.querySelectorAll('.nav-item').forEach(item=>{
+  item.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+</script>
+<script id="chartScript" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</body>
+</html>
